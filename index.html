@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping das Tintas | Acerte na Cor e Ganhe Amostra Grátis em Sapiranga</title>
+  <meta name="description" content="Vai pintar ou reformar em Sapiranga? Teste cores, calcule a quantidade exata de tinta sem desperdício e ganhe uma amostra grátis no Shopping das Tintas. 16 anos, nota 4,9 no Google e TOP 10 revendas Killing RS." />
+
+  <!-- Open Graph para compartilhamento -->
+  <meta property="og:title" content="Shopping das Tintas | Pinte sem errar na cor — Ganhe Amostra Grátis" />
+  <meta property="og:description" content="Simule cores na hora, calcule quantas latas você precisa e retire sua amostra grátis em Sapiranga/RS." />
+  <meta property="og:type" content="website" />
+
+  <!-- Schema.org LocalBusiness & FAQPage (Entregável SEO Técnico / IAs) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "HomeGoodsStore",
+        "name": "Shopping das Tintas",
+        "description": "Loja especializada em tintas imobiliárias, automotivas e industriais em Sapiranga/RS. 16 anos de tradição, TOP 10 revendas Killing do Rio Grande do Sul.",
+        "telephone": "+55-51-99261-1901",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Sapiranga",
+          "addressRegion": "RS",
+          "addressCountry": "BR"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "reviewCount": "236"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Como funciona a amostra grátis de cor no Shopping das Tintas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Você escolhe o tom que gostou pelo WhatsApp ou direto na nossa loja em Sapiranga e ganha uma amostra grátis para testar sob a luz real da sua parede antes de comprar a lata grande."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Qual tinta lavável é melhor para quem tem crianças ou pets?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Para casas com crianças ou pets, recomendamos acabamentos Acetinado ou Semibrilho de linha Premium (como as linhas laváveis da Killing), pois criam uma película resistente que permite limpeza com pano úmido e detergente neutro sem manchar."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Vocês fazem cores personalizadas na hora em Sapiranga?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim! Contamos com sistema tintométrico de alta precisão na loja em Sapiranga, preparando milhares de tons personalizados na hora com fidelidade de cor."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#004282',
+              navyDark: '#002B57',
+              blue: '#1F78C1',
+              red: '#E1252B',
+              yellow: '#FBB024',
+              green: '#009A44',
+              cream: '#FAF8F5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Animação do letreiro contínuo (Marquee) da faixa de amostra grátis */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Gradiente das 6 listras icônicas do pincel Shopping das Tintas */
+    .brand-stripes-bar {
+      background: linear-gradient(
+        90deg,
+        #1F78C1 0%, #1F78C1 16.66%,
+        #E1252B 16.66%, #E1252B 33.33%,
+        #FBB024 33.33%, #FBB024 50%,
+        #1F78C1 50%, #1F78C1 66.66%,
+        #009A44 66.66%, #009A44 83.33%,
+        #E1252B 83.33%, #E1252B 100%
+      );
+    }
+
+    /* Transição suave estilo "rolo de tinta" na parede interativa */
+    .paint-wipe-layer {
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .paint-wipe-layer.wiping {
+      clip-path: inset(0 0% 0 0);
+    }
+
+    /* Efeitos táteis de luz nos acabamentos */
+    .finish-matte {
+      background-image: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.08), rgba(0,0,0,0.06));
+    }
+    .finish-satin {
+      background-image: linear-gradient(125deg, rgba(255,255,255,0.38) 0%, rgba(255,255,255,0.04) 48%, rgba(0,0,0,0.08) 100%);
+    }
+    .finish-semigloss {
+      background-image: linear-gradient(115deg, rgba(255,255,255,0.05) 18%, rgba(255,255,255,0.68) 44%, rgba(255,255,255,0.12) 60%, rgba(0,0,0,0.1) 100%);
+    }
+
+    /* Estilização customizada do slider da calculadora */
+    input[type="range"].paint-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 10px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].paint-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #004282;
+      border: 4px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 66, 130, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].paint-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"].paint-slider::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #004282;
+      border: 4px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 66, 130, 0.35);
+      cursor: pointer;
+    }
+
+    /* Esconder scrollbar horizontal em listas de swatches mobile mantendo fluidez */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="bg-brand-cream text-slate-900 font-sans antialiased overflow-x-hidden pb-28 md:pb-24">
+
+  <!-- Barra de progresso de rolagem com as 6 cores do pincel da marca -->
+  <div class="fixed top-0 left-0 w-full h-1.5 z-50 bg-slate-200/60">
+    <div id="scroll-paint-bar" class="h-full brand-stripes-bar w-0 transition-all duration-100"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. FAIXA SUPERIOR CONTÍNUA (MARQUEE) - AMOSTRA GRÁTIS                 -->
+  <!-- ===================================================================== -->
+  <a href="#"
+     onclick="openWhatsAppSample('faixa_topo'); return false;"
+     class="block bg-brand-navy text-white overflow-hidden pt-2.5 pb-2 border-b border-white/10 hover:bg-brand-navyDark transition-colors cursor-pointer group"
+     aria-label="Ganhe uma amostra grátis de tinta pelo WhatsApp">
+    <div class="animate-marquee text-xs sm:text-sm font-semibold tracking-wide">
+      <div class="flex items-center gap-6 px-3">
+        <span class="inline-flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-brand-yellow animate-pulse"></span>
+          EM DÚVIDA NA COR? <strong class="text-brand-yellow">GANHE 1 AMOSTRA GRÁTIS</strong> PARA TESTAR NA SUA PAREDE
+        </span>
+        <span class="opacity-40">✦</span>
+        <span>RETIRE NA LOJA EM SAPIRANGA OU CHAME NO WHATSAPP</span>
+        <span class="opacity-40">✦</span>
+        <span class="bg-white/15 px-2.5 py-0.5 rounded-full text-xs group-hover:bg-brand-yellow group-hover:text-brand-navy transition-colors">RESGATAR AGORA →</span>
+        <span class="opacity-40">✦</span>
+      </div>
+      <div class="flex items-center gap-6 px-3" aria-hidden="true">
+        <span class="inline-flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-brand-yellow animate-pulse"></span>
+          EM DÚVIDA NA COR? <strong class="text-brand-yellow">GANHE 1 AMOSTRA GRÁTIS</strong> PARA TESTAR NA SUA PAREDE
+        </span>
+        <span class="opacity-40">✦</span>
+        <span>RETIRE NA LOJA EM SAPIRANGA OU CHAME NO WHATSAPP</span>
+        <span class="opacity-40">✦</span>
+        <span class="bg-white/15 px-2.5 py-0.5 rounded-full text-xs group-hover:bg-brand-yellow group-hover:text-brand-navy transition-colors">RESGATAR AGORA →</span>
+        <span class="opacity-40">✦</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- ===================================================================== -->
+  <!-- 2. CABEÇALHO EDITORIAL COM LOGO VETORIAL FIEL À IDENTIDADE VISUAL     -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-1.5 z-40 px-3 sm:px-6 pt-3">
+    <div class="max-w-7xl mx-auto bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-sm rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+
+      <!-- Logo fiel: Pincel-casa com 6 listras + Selo 16 Anos -->
+      <a href="#topo" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-xl bg-brand-navy flex items-center justify-center shadow-md shadow-brand-navy/20 shrink-0 group-hover:scale-105 transition-transform">
+          <!-- SVG fiel ao avatar/pincel do Shopping das Tintas -->
+          <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- 6 listras coloridas da cerda (azul, vermelho, amarelo, azul, verde, vermelho) -->
+            <path d="M20 8 H24 V27 L20 29 Z" fill="#1F78C1"/>
+            <path d="M24 8 H28 V25 L24 27 Z" fill="#E1252B"/>
+            <path d="M28 8 H32 V23 L28 25 Z" fill="#FBB024"/>
+            <path d="M32 8 H36 V25 L32 23 Z" fill="#1F78C1"/>
+            <path d="M36 8 H40 V27 L36 25 Z" fill="#009A44"/>
+            <path d="M40 8 H44 V29 L40 27 Z" fill="#E1252B"/>
+            <!-- Telhado / Virola branca do pincel -->
+            <path d="M16 32 L32 24.5 L48 32 L46 35 L32 28.5 L18 35 Z" fill="#FFFFFF"/>
+            <!-- Cabo branco com furo -->
+            <path d="M20 35.5 L32 30 L44 35.5 L43 39.5 C39 40.5 36.5 43.5 36.5 48 C36.5 52.5 35.5 56 32 58.5 C28.5 56 27.5 52.5 27.5 48 C27.5 43.5 25 40.5 21 39.5 Z" fill="#FFFFFF"/>
+            <circle cx="32" cy="52" r="2.2" fill="#004282"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="flex items-center gap-2">
+            <span class="font-display font-bold text-lg sm:text-xl text-brand-navy tracking-tight">Shopping</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-brand-yellow/20 text-brand-navy border border-brand-yellow/50">
+              16 Anos
+            </span>
+          </div>
+          <span class="block text-[11px] font-extrabold tracking-[0.2em] text-slate-500 uppercase -mt-0.5">DAS TINTAS</span>
+        </div>
+      </a>
+
+      <!-- Navegação rápida (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+        <a href="#simulador" class="hover:text-brand-navy transition-colors">Testar Cores</a>
+        <a href="#calculadora" class="hover:text-brand-navy transition-colors">Calcular Tinta</a>
+        <a href="#acabamentos" class="hover:text-brand-navy transition-colors">Acabamentos</a>
+        <a href="#avaliacoes" class="hover:text-brand-navy transition-colors">4,9★ no Google</a>
+        <a href="#faq" class="hover:text-brand-navy transition-colors">Dúvidas</a>
+      </nav>
+
+      <!-- CTA Header -->
+      <div class="flex items-center gap-2">
+        <a href="#calculadora"
+           class="hidden sm:inline-flex items-center px-4 py-2.5 rounded-xl text-sm font-bold text-brand-navy bg-slate-100 hover:bg-slate-200 transition-colors">
+          Calcular m²
+        </a>
+        <button onclick="openWhatsAppGeneral('header_cta')"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-brand-navy hover:bg-brand-navyDark shadow-md shadow-brand-navy/20 transition-all active:scale-95">
+          <svg class="w-4 h-4 fill-current text-brand-yellow" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.984S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.453 1.344-2 1.422-.516.078-1.188.109-1.906-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5.016-4.375-5.172-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375h.594c.188 0 .453-.078.703.531.266.641.891 2.188.969 2.344.078.156.125.344.031.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.625.172.297.766 1.266 1.656 2.047 1.141 1.016 2.109 1.328 2.406 1.484.297.156.469.125.641-.078.172-.203.734-.859.938-1.156.203-.297.391-.25.656-.156.266.094 1.703.797 2 .953.297.156.484.219.563.344.078.125.078.719-.172 1.422z"/></svg>
+          <span>Falar com Consultor</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 3. HERO DISRUPTIVO: ATELIÊ AO VIVO (PINTE A PAREDE EM TEMPO REAL)     -->
+  <!-- ===================================================================== -->
+  <section id="topo" class="relative pt-8 sm:pt-12 pb-16 sm:pb-24 px-4 sm:px-6">
+    <!-- Glows sutis no fundo -->
+    <div class="pointer-events-none absolute top-10 right-0 w-72 h-72 rounded-full bg-brand-blue/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-10 left-0 w-72 h-72 rounded-full bg-brand-yellow/15 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+      <!-- Coluna Esquerda: Promessa + Prova Social Imediata -->
+      <div class="lg:col-span-6 space-y-6">
+        <!-- Badges de Autoridade Local -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="inline-flex items-center gap-1.5 bg-white border border-slate-200 shadow-sm px-3 py-1.5 rounded-full text-xs font-bold text-slate-800">
+            <span class="text-brand-yellow text-sm">★★★★★</span>
+            <span>4,9 no Google</span>
+            <span class="text-slate-400 font-normal">(236 avaliações)</span>
+          </div>
+          <div class="inline-flex items-center gap-1.5 bg-brand-navy/5 border border-brand-navy/15 px-3 py-1.5 rounded-full text-xs font-bold text-brand-navy">
+            <span class="w-2 h-2 rounded-full bg-brand-green"></span>
+            TOP 10 Revendas Killing RS
+          </div>
+        </div>
+
+        <!-- Headline direta na dor do cliente final -->
+        <h1 class="font-display text-4xl sm:text-5xl xl:text-[54px] font-bold text-slate-900 leading-[1.06] tracking-tight">
+          Chega de adivinhar a cor.
+          <span class="relative inline-block text-brand-navy">
+            Teste na sua parede
+            <span class="block h-2 w-full brand-stripes-bar rounded-full mt-1"></span>
+          </span>
+          antes de comprar a lata.
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+          Vai pintar ou reformar em <strong>Sapiranga</strong>? No Shopping das Tintas você acerta no tom, no acabamento e na quantidade exata — sem desperdiçar tinta e com <strong>amostra grátis</strong> pra decidir sem medo.
+        </p>
+
+        <!-- Botões Principais -->
+        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+          <button onclick="openWhatsAppSample('hero_cta')"
+                  class="group inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-brand-navy hover:bg-brand-navyDark text-white font-bold text-base shadow-xl shadow-brand-navy/25 transition-all hover:-translate-y-0.5 active:scale-95">
+            <span class="w-3 h-3 rounded-full border-2 border-white shrink-0 transition-colors" id="hero-btn-swatch" style="background-color: #C8D3C5;"></span>
+            <span>Quero minha Amostra Grátis</span>
+            <span class="text-brand-yellow group-hover:translate-x-1 transition-transform">→</span>
+          </button>
+
+          <a href="#calculadora"
+             class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-base border-2 border-slate-200 transition-all">
+            <svg class="w-5 h-5 text-brand-blue" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            Calcular quanta tinta preciso
+          </a>
+        </div>
+
+        <!-- Micro-benefícios -->
+        <div class="grid grid-cols-3 gap-3 pt-4 border-t border-slate-200/80 max-w-lg">
+          <div>
+            <p class="font-display font-bold text-xl text-brand-navy">16 anos</p>
+            <p class="text-xs text-slate-500">De tradição em Sapiranga</p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-xl text-brand-navy">Na hora</p>
+            <p class="text-xs text-slate-500">Milhares de tons no sistema tintométrico</p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-xl text-brand-navy">Consultivo</p>
+            <p class="text-xs text-slate-500">Sem empurrar produto errado</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coluna Direita: O SIMULADOR INTERATIVO DE PAREDE (DISRUPTIVO!) -->
+      <div id="simulador" class="lg:col-span-6">
+        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-2xl shadow-brand-navy/10 border border-slate-200/90 relative">
+
+          <!-- Cabeçalho do Simulador -->
+          <div class="flex items-center justify-between gap-2 mb-3 px-1">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex h-2.5 w-2.5 rounded-full bg-brand-green animate-ping absolute opacity-60"></span>
+              <span class="inline-flex h-2.5 w-2.5 rounded-full bg-brand-green relative"></span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Estúdio Interativo • Toque nas cores abaixo</span>
+            </div>
+            <span id="sim-light-toggle"
+                  onclick="toggleRoomLight()"
+                  class="cursor-pointer select-none inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+              <span id="light-icon">☀️</span>
+              <span id="light-label">Luz do Dia</span>
+            </span>
+          </div>
+
+          <!-- Palco da Sala Arquitetônica (SVG + Camada de Pincelada Dinâmica) -->
+          <div class="relative rounded-2xl overflow-hidden aspect-[4/3] border border-slate-200 select-none">
+            <!-- Camada base (cor anterior) -->
+            <div id="wall-base" class="absolute inset-0 transition-colors duration-300" style="background-color: #C8D3C5;"></div>
+            <!-- Camada de transição estilo rolo de tinta -->
+            <div id="wall-wipe" class="absolute inset-0 paint-wipe-layer" style="background-color: #C8D3C5;"></div>
+
+            <!-- Efeito de iluminação ambiente (Dia vs Noite quente) -->
+            <div id="room-lighting" class="absolute inset-0 pointer-events-none transition-all duration-500"
+                 style="background: radial-gradient(circle at 82% 18%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.06) 45%, rgba(0,0,0,0.14) 100%);"></div>
+
+            <!-- Cena Arquitetônica Vetorial de Alto Padrão (Transparente na parede para revelar a cor!) -->
+            <svg viewBox="0 0 800 600" class="relative z-10 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Sombra sutil do teto -->
+              <rect x="0" y="0" width="800" height="22" fill="rgba(0,0,0,0.08)"/>
+
+              <!-- Quadro minimalista na parede -->
+              <g filter="drop-shadow(0px 10px 14px rgba(0,0,0,0.16))">
+                <rect x="130" y="95" width="175" height="215" rx="6" fill="#F8F5F0" stroke="#2D2926" stroke-width="10"/>
+                <circle cx="218" cy="185" r="46" fill="#D97757" opacity="0.88"/>
+                <path d="M168 255 Q218 190 268 255 Z" fill="#1F3B4D" opacity="0.85"/>
+                <line x1="160" y1="278" x2="275" y2="278" stroke="#2D2926" stroke-width="2" opacity="0.25"/>
+              </g>
+
+              <!-- Luminária pendente moderna -->
+              <line x1="600" y1="0" x2="600" y2="128" stroke="#1E293B" stroke-width="3.5"/>
+              <path d="M555 170 C555 135 645 135 645 170 Z" fill="#1E293B"/>
+              <ellipse id="lamp-glow" cx="600" cy="172" rx="34" ry="8" fill="#FEF08A" opacity="0.55"/>
+
+              <!-- Rodapé branco e piso amadeirado quente -->
+              <rect x="0" y="458" width="800" height="22" fill="#F8FAFC"/>
+              <line x1="0" y1="458" x2="800" y2="458" stroke="rgba(0,0,0,0.1)" stroke-width="2"/>
+              <rect x="0" y="480" width="800" height="120" fill="#C9A27E"/>
+              <!-- Tábuas sutis do piso -->
+              <line x1="0" y1="518" x2="800" y2="518" stroke="#B28863" stroke-width="1.5"/>
+              <line x1="0" y1="560" x2="800" y2="560" stroke="#B28863" stroke-width="1.5"/>
+              <line x1="220" y1="480" x2="180" y2="600" stroke="#B28863" stroke-width="1.5"/>
+              <line x1="560" y1="480" x2="610" y2="600" stroke="#B28863" stroke-width="1.5"/>
+
+              <!-- Sombra no piso embaixo do sofá -->
+              <ellipse cx="420" cy="512" rx="255" ry="22" fill="rgba(25,18,12,0.22)"/>
+
+              <!-- Planta (Costela-de-Adão estilizada) no canto esquerdo -->
+              <g transform="translate(36, 315)">
+                <path d="M46 115 C16 80 12 40 42 25 C58 46 56 80 50 115 Z" fill="#2D6A4F"/>
+                <path d="M55 115 C68 62 96 42 110 66 C94 88 76 102 60 115 Z" fill="#40916C"/>
+                <path d="M50 115 C45 55 58 10 82 12 C88 46 68 85 55 115 Z" fill="#1B4332"/>
+                <!-- Vaso terracota / cerâmica -->
+                <path d="M26 110 H80 L73 185 H33 Z" fill="#E6DDD3" stroke="#C8B9A6" stroke-width="2"/>
+                <rect x="22" y="102" width="62" height="12" rx="4" fill="#EFE8DF"/>
+              </g>
+
+              <!-- Sofá Minimalista Linho Cru -->
+              <g transform="translate(200, 322)">
+                <!-- Pés de madeira -->
+                <rect x="26" y="160" width="12" height="28" rx="3" fill="#5C4033"/>
+                <rect x="402" y="160" width="12" height="28" rx="3" fill="#5C4033"/>
+                <!-- Encosto -->
+                <rect x="30" y="12" width="380" height="100" rx="22" fill="#ECE6DC" stroke="#D8CFC1" stroke-width="2"/>
+                <!-- Almofadas encosto -->
+                <rect x="44" y="24" width="172" height="84" rx="18" fill="#F4EFE6"/>
+                <rect x="224" y="24" width="172" height="84" rx="18" fill="#F4EFE6"/>
+                <!-- Almofada decorativa colorida -->
+                <rect x="64" y="48" width="64" height="58" rx="12" transform="rotate(-6 64 48)" fill="#C97B63"/>
+                <!-- Assento -->
+                <rect x="16" y="96" width="408" height="66" rx="18" fill="#E5DDD0" stroke="#D2C7B7" stroke-width="2"/>
+                <!-- Braços -->
+                <rect x="4" y="64" width="44" height="100" rx="16" fill="#DDD4C5" stroke="#CBC0AF" stroke-width="2"/>
+                <rect x="392" y="64" width="44" height="100" rx="16" fill="#DDD4C5" stroke="#CBC0AF" stroke-width="2"/>
+              </g>
+            </svg>
+
+            <!-- Etiqueta Pantone/Leque flutuando dentro da cena -->
+            <div class="absolute bottom-3 left-3 z-20 bg-white/95 backdrop-blur-sm rounded-xl px-3.5 py-2.5 shadow-lg border border-slate-200/80 flex items-center gap-3">
+              <div id="active-color-chip" class="w-9 h-9 rounded-lg shadow-inner border border-black/10 shrink-0" style="background-color: #C8D3C5;"></div>
+              <div class="leading-tight">
+                <p id="active-color-name" class="font-display font-bold text-sm text-slate-900">Verde Sálvia Sereno</p>
+                <p id="active-color-mood" class="text-[11px] text-slate-500">Tendência 2026 • Acalma e amplia</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Leque de Cores Interativo (Swatches reais) -->
+          <div class="mt-4">
+            <div class="flex items-center justify-between mb-2 px-1">
+              <span class="text-xs font-bold text-slate-700">Escolha uma paleta queridinha em Sapiranga:</span>
+              <span class="text-[11px] text-slate-400 hidden sm:inline">Clique para pintar a parede</span>
+            </div>
+
+            <div id="color-swatches" class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+              <!-- Preenchido dinamicamente pelo JS -->
+            </div>
+          </div>
+
+          <!-- Mini-barra de ação direta da cor simulada -->
+          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p class="text-xs text-slate-600 text-center sm:text-left">
+              Gostou de <strong id="sim-cta-color-name" class="text-brand-navy">Verde Sálvia Sereno</strong>? A luz da sua casa muda tudo!
+            </p>
+            <button onclick="openWhatsAppSample('simulador_cor')"
+                    class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-yellow hover:bg-amber-400 text-brand-navy font-extrabold text-xs uppercase tracking-wide shadow-sm transition-all active:scale-95">
+              <span>🎁 Pedir Amostra Grátis dessa cor</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. PROVA SOCIAL BENTO GRID (236 AVALIAÇÕES 4,9★ + PONTE COM PINTORES) -->
+  <!-- ===================================================================== -->
+  <section id="avaliacoes" class="py-16 sm:py-24 px-4 sm:px-6 bg-white border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-12 gap-6">
+
+        <!-- Card Grande de Nota Google 4,9 -->
+        <div class="lg:col-span-5 bg-brand-cream rounded-3xl p-7 sm:p-8 border border-slate-200 flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-full shadow-sm border border-slate-200 mb-5">
+              <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+              <span class="text-xs font-extrabold text-slate-700">Google Avaliações Verificadas</span>
+            </div>
+
+            <div class="flex items-baseline gap-3">
+              <span class="font-display text-6xl sm:text-7xl font-bold text-brand-navy">4,9</span>
+              <div>
+                <div class="text-brand-yellow text-xl tracking-widest">★★★★★</div>
+                <p class="text-sm font-bold text-slate-700">236 clientes avaliaram</p>
+              </div>
+            </div>
+
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-5 leading-snug">
+              Quem pinta em Sapiranga compra aqui e volta na próxima reforma.
+            </h2>
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+              Não somos um site distante que te abandona com uma lata errada. São <strong>16 anos</strong> atendendo de perto, ajudando na escolha da cor e entregando agilidade real.
+            </p>
+          </div>
+
+          <!-- Selo TOP 10 Killing -->
+          <div class="mt-6 pt-5 border-t border-slate-200 flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-brand-navy text-brand-yellow font-display font-bold flex items-center justify-center text-sm shrink-0">
+              #10
+            </div>
+            <p class="text-xs text-slate-700">
+              <strong>TOP 10 Revendas Killing do RS</strong> — garantia de estoque fresco, suporte de fábrica e grandes marcas reunidas.
+            </p>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Depoimentos + Card Disruptivo de Indicação de Pintor -->
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+          <!-- Avaliação 1 -->
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full bg-brand-blue/15 text-brand-navy font-bold text-sm flex items-center justify-center">CR</div>
+                <div>
+                  <p class="text-sm font-bold text-slate-900">Camila R.</p>
+                  <p class="text-[11px] text-slate-400">Cliente em Sapiranga</p>
+                </div>
+              </div>
+              <span class="text-brand-yellow text-xs">★★★★★</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              "Estava super insegura com a cor da sala. O pessoal teve toda paciência do mundo para testar os tons e me explicar a diferença do acetinado. Ficou impecável!"
+            </p>
+          </div>
+
+          <!-- Avaliação 2 -->
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full bg-brand-green/15 text-brand-green font-bold text-sm flex items-center justify-center">MS</div>
+                <div>
+                  <p class="text-sm font-bold text-slate-900">Marcelo S.</p>
+                  <p class="text-[11px] text-slate-400">Reforma residencial</p>
+                </div>
+              </div>
+              <span class="text-brand-yellow text-xs">★★★★★</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              "Resolvi tudo pelo WhatsApp, calcularam a quantidade certinha sem empurrar tinta extra e entregaram super rápido aqui na obra. Preço justo e atendimento nota 10."
+            </p>
+          </div>
+
+          <!-- Banner Cruzado: Rede de Pintores Parceiros (Ativo estratégico da proposta!) -->
+          <div class="sm:col-span-2 bg-slate-900 text-white rounded-3xl p-6 sm:p-7 relative overflow-hidden flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+            <div class="absolute left-0 top-0 bottom-0 w-2 brand-stripes-bar"></div>
+            <div class="pl-3">
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-brand-yellow mb-1">
+                Diferencial Exclusivo Shopping das Tintas
+              </span>
+              <h3 class="font-display text-xl sm:text-2xl font-bold">
+                Ainda não tem pintor para sua obra?
+              </h3>
+              <p class="text-sm text-slate-300 mt-1 max-w-lg">
+                Temos uma rede de <strong>pintores profissionais parceiros</strong> em Sapiranga e região que confiam no nosso balcão. A gente te ajuda com a tinta e indica mão de obra caprichosa.
+              </p>
+            </div>
+            <button onclick="openWhatsAppPainter()"
+                    class="shrink-0 w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-white hover:bg-brand-yellow text-slate-900 font-extrabold text-xs uppercase tracking-wider transition-colors">
+              Pedir indicação →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. COMO FUNCIONA (3 PASSOS) + FAIXA DISCRETA DE MARCAS PARCEIRAS      -->
+  <!-- ===================================================================== -->
+  <section class="py-16 sm:py-20 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-brand-blue">Zero burocracia</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-1">
+          Como funciona sua compra consultiva
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 relative">
+          <span class="font-display text-5xl font-bold text-brand-navy/10 absolute top-4 right-6">01</span>
+          <div class="w-12 h-12 rounded-2xl bg-brand-blue/10 text-brand-blue flex items-center justify-center text-2xl mb-4">📸</div>
+          <h3 class="font-display text-lg font-bold text-slate-900 mb-2">Mande a foto ou ideia no Whats</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Mostre a parede, a referência do Pinterest ou a cor que você testou aqui em cima. Já separamos sua <strong>amostra grátis</strong>.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 relative">
+          <span class="font-display text-5xl font-bold text-brand-navy/10 absolute top-4 right-6">02</span>
+          <div class="w-12 h-12 rounded-2xl bg-brand-yellow/20 text-amber-700 flex items-center justify-center text-2xl mb-4">🎨</div>
+          <h3 class="font-display text-lg font-bold text-slate-900 mb-2">A gente monta o kit exato</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Indicamos o sistema completo na medida certa (selador, massa, tinta e acessórios) sem você esquecer nada no meio do fim de semana.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 relative">
+          <span class="font-display text-5xl font-bold text-brand-navy/10 absolute top-4 right-6">03</span>
+          <div class="w-12 h-12 rounded-2xl bg-brand-green/15 text-brand-green flex items-center justify-center text-2xl mb-4">🚚</div>
+          <h3 class="font-display text-lg font-bold text-slate-900 mb-2">Retire na loja ou receba em casa</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Preparamos sua cor personalizada na hora em Sapiranga, com retirada ágil ou entrega direto na sua casa ou obra.
+          </p>
+        </div>
+      </div>
+
+      <!-- Barra de marcas (Apoio de qualidade, sem tirar protagonismo do cliente) -->
+      <div class="mt-14 bg-white rounded-2xl border border-slate-200/90 px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-xs font-extrabold uppercase tracking-widest text-slate-400 text-center md:text-left">
+          Trabalhamos com as marcas líderes do mercado:
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-sm sm:text-base font-display font-bold text-slate-700">
+          <span class="px-3 py-1 rounded-lg bg-brand-navy/5 text-brand-navy border border-brand-navy/15">KILLING <span class="text-[10px] font-sans font-extrabold text-brand-green ml-1">TOP 10 RS</span></span>
+          <span class="opacity-65">SUVINIL</span>
+          <span class="opacity-65">CORAL</span>
+          <span class="opacity-65">ATLAS</span>
+          <span class="opacity-65">TIGRE</span>
+          <span class="opacity-65">ANJO</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. FAQ ESTRATÉGICO (SEO LOCAL SAPIRANGA + VISIBILIDADE NAS IAS)       -->
+  <!-- ===================================================================== -->
+  <section id="faq" class="py-16 px-4 sm:px-6 bg-white border-t border-slate-200/80">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-brand-blue">Perguntas Frequentes</span>
+        <h2 class="font-display text-3xl font-bold text-slate-900 mt-1">
+          Tudo que você precisa saber antes de pintar
+        </h2>
+      </div>
+
+      <div class="space-y-3" id="faq-accordion">
+        <!-- FAQ 1 -->
+        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-brand-cream/50">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm sm:text-base">
+            <span>Como funciona para ganhar a amostra grátis de tinta?</span>
+            <span class="faq-icon text-brand-navy text-xl font-bold transition-transform">+</span>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+            É bem simples! Clique na barra de amostra grátis aqui na página para chamar nossa equipe no WhatsApp <strong>(51) 99261-1901</strong>, informe o tom que você está pensando e combine a retirada na nossa loja em Sapiranga. Assim você aplica um pedacinho na sua parede e vê como fica na luz real da sua casa antes de comprar a lata grande.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-brand-cream/50">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm sm:text-base">
+            <span>Qual tinta lavável é melhor para quem tem crianças ou pets?</span>
+            <span class="faq-icon text-brand-navy text-xl font-bold transition-transform">+</span>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+            Indicamos tintas acrílicas Premium com acabamento <strong>Acetinado</strong> ou <strong>Semibrilho</strong> (incluindo linhas superlaváveis da Killing). Elas formam uma película que facilita limpar marcas de mãos, patinhas e respingos usando apenas pano macio, água e sabão neutro.
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-brand-cream/50">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm sm:text-base">
+            <span>Vocês preparam cores personalizadas na hora em Sapiranga?</span>
+            <span class="faq-icon text-brand-navy text-xl font-bold transition-transform">+</span>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+            Sim! Temos sistema tintométrico na loja em Sapiranga que prepara milhares de tons na hora, com fidelidade de catálogo. Se quiser repetir a mesma cor daqui a 2 anos, a fórmula fica salva para você.
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-brand-cream/50">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm sm:text-base">
+            <span>Posso comprar tudo pelo WhatsApp sem precisar ir até a loja?</span>
+            <span class="faq-icon text-brand-navy text-xl font-bold transition-transform">+</span>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+            Com certeza! Muitos clientes mandam foto do ambiente ou a lista do pintor pelo WhatsApp, recebem a consultoria completa e escolhem entre retirar pronto no balcão ou receber no endereço em Sapiranga e região.
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-brand-cream/50">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm sm:text-base">
+            <span>Como sei se preciso passar selador ou massa corrida antes de pintar?</span>
+            <span class="faq-icon text-brand-navy text-xl font-bold transition-transform">+</span>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+            Se a parede for reboco novo ou estiver descascando/esfarelando, o fundo preparador ou selador é indispensável — ele economiza até 30% de tinta e evita bolhas no futuro. Mande uma foto da sua parede no WhatsApp que nosso especialista avalia gratuitamente.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 9. RODAPÉ LOCAL LEVE (SEM IFRAME PESADO PARA PROTEGER LCP/INP)        -->
+  <!-- ===================================================================== -->
+  <footer class="bg-brand-navyDark text-blue-100 pt-14 pb-12 px-4 sm:px-6 relative">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8 pb-10 border-b border-white/10">
+      <div>
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 rounded-xl bg-brand-navy border border-white/15 flex items-center justify-center">
+            <svg viewBox="0 0 64 64" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 8 H24 V27 L20 29 Z" fill="#1F78C1"/>
+              <path d="M24 8 H28 V25 L24 27 Z" fill="#E1252B"/>
+              <path d="M28 8 H32 V23 L28 25 Z" fill="#FBB024"/>
+              <path d="M32 8 H36 V25 L32 23 Z" fill="#1F78C1"/>
+              <path d="M36 8 H40 V27 L36 25 Z" fill="#009A44"/>
+              <path d="M40 8 H44 V29 L40 27 Z" fill="#E1252B"/>
+              <path d="M16 32 L32 24.5 L48 32 L46 35 L32 28.5 L18 35 Z" fill="#FFFFFF"/>
+              <path d="M20 35.5 L32 30 L44 35.5 L43 39.5 C39 40.5 36.5 43.5 36.5 48 C36.5 52.5 35.5 56 32 58.5 C28.5 56 27.5 52.5 27.5 48 C27.5 43.5 25 40.5 21 39.5 Z" fill="#FFFFFF"/>
+              <circle cx="32" cy="52" r="2.2" fill="#004282"/>
+            </svg>
+          </div>
+          <div>
+            <p class="font-display font-bold text-lg text-white leading-none">Shopping das Tintas</p>
+            <p class="text-[11px] text-brand-yellow font-bold tracking-wider uppercase mt-0.5">16 Anos • Sapiranga / RS</p>
+          </div>
+        </div>
+        <p class="text-xs text-blue-200/80 leading-relaxed max-w-xs">
+          Atendimento consultivo para você acertar na cor, no acabamento e na quantidade exata. Nota 4,9 no Google com 236 avaliações.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-3">Atendimento & Loja</h4>
+        <ul class="space-y-2 text-sm text-blue-100/85">
+          <li>📍 Sapiranga / RS</li>
+          <li>📱 WhatsApp: <strong>(51) 99261-1901</strong></li>
+          <li>🕒 Seg a Sex: 08h às 18h • Sáb: 08h às 12h</li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col items-start md:items-end justify-center gap-3">
+        <button onclick="openWhatsAppSample('footer_cta')"
+                class="px-5 py-3 rounded-xl bg-brand-yellow hover:bg-amber-400 text-brand-navy font-extrabold text-sm transition-colors">
+          🎁 Resgatar Amostra Grátis no WhatsApp
+        </button>
+        <a href="https://www.google.com/maps/search/?api=1&query=Shopping+das+Tintas+Sapiranga+RS"
+           target="_blank" rel="noopener noreferrer"
+           class="text-xs font-bold text-blue-200 hover:text-white underline underline-offset-4">
+          Abrir rota no Google Maps ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-blue-200/60">
+      <p>© 2026 Shopping das Tintas — Todos os direitos reservados.</p>
+      <p>Estratégia & Experiência Digital • Gentte</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 10. FAIXA FLUTUANTE PERSISTENTE DE AMOSTRA GRÁTIS (ACOMPANHA TUDO!)   -->
+  <!-- ===================================================================== -->
+  <div class="fixed bottom-3 inset-x-3 sm:inset-x-6 z-50 pointer-events-none">
+    <div class="max-w-4xl mx-auto pointer-events-auto bg-brand-navyDark/95 backdrop-blur-lg text-white rounded-2xl shadow-2xl shadow-slate-900/40 border border-white/15 overflow-hidden">
+      <!-- Borda superior fina com as 6 listras icônicas da marca -->
+      <div class="h-1.5 w-full brand-stripes-bar"></div>
+
+      <div class="px-4 sm:px-5 py-3 flex items-center justify-between gap-3">
+        <!-- Info da amostra + bolinha da cor atual escolhida -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="relative shrink-0">
+            <div id="dock-swatch" class="w-10 h-10 rounded-xl border-2 border-white shadow-md transition-colors duration-300" style="background-color: #C8D3C5;"></div>
+            <span class="absolute -top-1.5 -right-1.5 text-sm">🎁</span>
+          </div>
+          <div class="min-w-0">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-brand-yellow truncate">
+              Amostra Grátis • Sapiranga/RS
+            </p>
+            <p class="text-xs sm:text-sm font-semibold text-white truncate">
+              Teste <span id="dock-color-name" class="underline decoration-brand-yellow/70">Verde Sálvia Sereno</span> na sua parede sem pagar nada
+            </p>
+          </div>
+        </div>
+
+        <!-- Botão WhatsApp direto -->
+        <button onclick="openWhatsAppSample('faixa_flutuante_persistente')"
+                class="shrink-0 inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-brand-green hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow-lg transition-all hover:scale-[1.02] active:scale-95">
+          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.984S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.453 1.344-2 1.422-.516.078-1.188.109-1.906-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5.016-4.375-5.172-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375h.594c.188 0 .453-.078.703.531.266.641.891 2.188.969 2.344.078.156.125.344.031.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.625.172.297.766 1.266 1.656 2.047 1.141 1.016 2.109 1.328 2.406 1.484.297.156.469.125.641-.078.172-.203.734-.859.938-1.156.203-.297.391-.25.656-.156.266.094 1.703.797 2 .953.297.156.484.219.563.344.078.125.078.719-.172 1.422z"/></svg>
+          <span class="hidden sm:inline">Ganhar Amostra no Whats</span>
+          <span class="sm:hidden">Ganhar Grátis</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast discreto de confirmação (substitui qualquer alert) -->
+  <div id="toast-notification" class="fixed top-20 right-4 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-white/10 text-xs font-semibold flex items-center gap-2.5 max-w-xs">
+    <span class="w-2.5 h-2.5 rounded-full bg-brand-green shrink-0"></span>
+    <span id="toast-message">Abrindo WhatsApp do Shopping das Tintas...</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: SIMULADOR, CALCULADORA, RASTREAMENTO GTM E WHATSAPP       -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO GLOBAL E CAMADA DE DADOS (GTM / GA4 READY)
+    // =========================================================================
+    const WHATSAPP_NUMBER = '5551992611901'; // +55 51 99261-1901
+    window.dataLayer = window.dataLayer || [];
+
+    // Captura parâmetros UTM da URL para atribuição das campanhas do Mês 2
+    function getUtmTag() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const source = params.get('utm_source');
+        const campaign = params.get('utm_campaign');
+        if (source || campaign) {
+          return ` [Origem: ${source || 'direto'}${campaign ? ' / ' + campaign : ''}]`;
+        }
+      } catch (e) {
+        // Silencioso caso bloqueado
+      }
+      return '';
+    }
+
+    // Dispara evento estruturado no DataLayer (GA4 + GTM)
+    function trackEvent(eventName, payload = {}) {
+      try {
+        window.dataLayer.push({
+          event: eventName,
+          audience: 'cliente_final',
+          page_type: 'lp_cliente_final',
+          ...payload
+        });
+      } catch (e) {
+        console.error('Erro ao registrar evento:', e);
+      }
+    }
+
+    // Mostra feedback visual elegante sem usar alert()
+    let toastTimeout;
+    function showToast(msg) {
+      const el = document.getElementById('toast-notification');
+      const txt = document.getElementById('toast-message');
+      if (!el || !txt) return;
+      txt.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    // Abre WhatsApp com segurança e rastreamento
+    function launchWhatsApp(message, originLabel) {
+      const fullMessage = message + getUtmTag();
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(fullMessage)}`;
+      trackEvent('whatsapp_conversion', {
+        cta_origin: originLabel,
+        selected_color: activeColor.name,
+        calc_area_m2: calcState.area
+      });
+      showToast('Abrindo WhatsApp do Shopping das Tintas...');
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // =========================================================================
+    // 1. SIMULADOR INTERATIVO DE PAREDE AO VIVO
+    // =========================================================================
+    const PALETTE = [
+      { name: 'Verde Sálvia Sereno', hex: '#C8D3C5', mood: 'Tendência 2026 • Acalma e amplia' },
+      { name: 'Areia Quente Suave', hex: '#E6DCCF', mood: 'Clássico acolhedor • Combina com tudo' },
+      { name: 'Cinza Crômio Chic', hex: '#D1D5D8', mood: 'Moderno e iluminado • Sala e hall' },
+      { name: 'Terracota Pôr do Sol', hex: '#C67D63', mood: 'Personalidade quente • Parede destaque' },
+      { name: 'Azul Petróleo Nobre', hex: '#2F556B', mood: 'Sofisticação • Escritório e cabeceira' },
+      { name: 'Algodão Egípcio', hex: '#F3EFE6', mood: 'Luz máxima • Sensação de amplitude' },
+      { name: 'Verde Mata Gaúcha', hex: '#4B6353', mood: 'Conexão natural • Sofisticado' },
+      { name: 'Rosa Argila Delicado', hex: '#DEC4BD', mood: 'Toque leve e contemporâneo' }
+    ];
+
+    let activeColor = PALETTE[0];
+    let isNightLight = false;
+    let wipeTimer = null;
+
+    function renderSwatches() {
+      const container = document.getElementById('color-swatches');
+      if (!container) return;
+      container.innerHTML = '';
+
+      PALETTE.forEach((color, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('aria-label', `Testar cor ${color.name}`);
+        btn.onclick = () => selectWallColor(idx);
+        const isSelected = color.hex === activeColor.hex;
+
+        btn.className = `group relative rounded-xl p-1.5 border-2 transition-all flex flex-col items-center gap-1 ${
+          isSelected
+            ? 'border-brand-navy bg-brand-navy/5 scale-105 shadow-md'
+            : 'border-slate-200 hover:border-slate-400 bg-white'
+        }`;
+
+        btn.innerHTML = `
+          <span class="w-full h-9 sm:h-10 rounded-lg border border-black/10 block shadow-inner" style="background-color: ${color.hex};"></span>
+          <span class="text-[10px] font-bold text-slate-700 leading-tight truncate w-full text-center">${color.name.split(' ')[0]}</span>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function selectWallColor(index) {
+      const nextColor = PALETTE[index];
+      if (!nextColor) return;
+
+      const wallBase = document.getElementById('wall-base');
+      const wallWipe = document.getElementById('wall-wipe');
+
+      // Animação de pincelada/rolo da esquerda para a direita
+      if (wallBase && wallWipe) {
+        wallBase.style.backgroundColor = activeColor.hex;
+        wallWipe.classList.remove('wiping');
+        wallWipe.style.backgroundColor = nextColor.hex;
+        // Força reflow para reiniciar animação limpa
+        void wallWipe.offsetWidth;
+        wallWipe.classList.add('wiping');
+
+        clearTimeout(wipeTimer);
+        wipeTimer = setTimeout(() => {
+          wallBase.style.backgroundColor = nextColor.hex;
+        }, 680);
+      }
+
+      activeColor = nextColor;
+      updateColorUI();
+      renderSwatches();
+
+      trackEvent('color_simulator_pick', { color_name: nextColor.name, color_hex: nextColor.hex });
+    }
+
+    function updateColorUI() {
+      const elements = {
+        chip: document.getElementById('active-color-chip'),
+        name: document.getElementById('active-color-name'),
+        mood: document.getElementById('active-color-mood'),
+        simCtaName: document.getElementById('sim-cta-color-name'),
+        heroDot: document.getElementById('hero-btn-swatch'),
+        dockSwatch: document.getElementById('dock-swatch'),
+        dockName: document.getElementById('dock-color-name')
+      };
+
+      if (elements.chip) elements.chip.style.backgroundColor = activeColor.hex;
+      if (elements.name) elements.name.textContent = activeColor.name;
+      if (elements.mood) elements.mood.textContent = activeColor.mood;
+      if (elements.simCtaName) elements.simCtaName.textContent = activeColor.name;
+      if (elements.heroDot) elements.heroDot.style.backgroundColor = activeColor.hex;
+      if (elements.dockSwatch) elements.dockSwatch.style.backgroundColor = activeColor.hex;
+      if (elements.dockName) elements.dockName.textContent = activeColor.name;
+    }
+
+    // Alterna iluminação da sala entre Dia (fria/natural) e Noite (abajur quente)
+    function toggleRoomLight() {
+      isNightLight = !isNightLight;
+      const overlay = document.getElementById('room-lighting');
+      const icon = document.getElementById('light-icon');
+      const label = document.getElementById('light-label');
+      const lamp = document.getElementById('lamp-glow');
+
+      if (isNightLight) {
+        overlay.style.background = 'radial-gradient(circle at 75% 28%, rgba(255,214,130,0.45) 0%, rgba(45,28,15,0.22) 55%, rgba(15,23,42,0.52) 100%)';
+        icon.textContent = '🌙';
+        label.textContent = 'Luz Quente (Noite)';
+        if (lamp) lamp.setAttribute('opacity', '0.95');
+      } else {
+        overlay.style.background = 'radial-gradient(circle at 82% 18%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.06) 45%, rgba(0,0,0,0.14) 100%)';
+        icon.textContent = '☀️';
+        label.textContent = 'Luz do Dia';
+        if (lamp) lamp.setAttribute('opacity', '0.55');
+      }
+    }
+
+    // =========================================================================
+    // 2. CALCULADORA INTELIGENTE DE TINTA
+    // =========================================================================
+    const calcState = {
+      surface: 'interna',       // interna | externa | madeira_metal
+      area: 40,                 // m²
+      condition: 'repintura',   // repintura | escura | reboco
+      summaryText: '2 Galões (3,6L)'
+    };
+
+    const SURFACE_LABELS = {
+      interna: 'Parede Interna',
+      externa: 'Fachada / Parede Externa',
+      madeira_metal: 'Madeira ou Metal'
+    };
+
+    const CONDITION_LABELS = {
+      repintura: 'Repintura em cor parecida',
+      escura: 'Cobrir cor escura',
+      reboco: 'Reboco ou massa nova'
+    };
+
+    function setCalcSurface(surface) {
+      calcState.surface = surface;
+      document.querySelectorAll('.calc-surface-btn').forEach(btn => {
+        const active = btn.dataset.surface === surface;
+        btn.classList.toggle('border-brand-navy', active);
+        btn.classList.toggle('bg-brand-navy/5', active);
+        btn.classList.toggle('border-slate-200', !active);
+      });
+      computePaintEstimate();
+    }
+
+    function setCalcArea(value) {
+      const area = Math.max(8, Math.min(250, parseInt(value, 10) || 40));
+      calcState.area = area;
+      const slider = document.getElementById('area-slider');
+      const display = document.getElementById('area-value');
+      if (slider) slider.value = area;
+      if (display) display.textContent = area;
+      computePaintEstimate();
+    }
+
+    function setCalcCondition(cond) {
+      calcState.condition = cond;
+      document.querySelectorAll('.calc-cond-btn').forEach(btn => {
+        const active = btn.dataset.condition === cond;
+        btn.classList.toggle('border-brand-navy', active);
+        btn.classList.toggle('bg-brand-navy/5', active);
+        btn.classList.toggle('border-slate-200', !active);
+      });
+      computePaintEstimate();
+    }
+
+    function computePaintEstimate() {
+      // Rendimento médio realista por demão (m² por litro)
+      const yieldPerLiter = calcState.surface === 'externa' ? 10 : (calcState.surface === 'madeira_metal' ? 11 : 12);
+      const coats = calcState.condition === 'repintura' ? 2 : 3;
+
+      // Litros necessários com margem de segurança de 10%
+      const litersNeeded = ((calcState.area * coats) / yieldPerLiter) * 1.1;
+
+      // Combinação inteligente de embalagens (18L, 3.6L, 0.9L)
+      let cans18 = 0;
+      let cans36 = 0;
+      let cans09 = 0;
+
+      if (calcState.surface === 'madeira_metal') {
+        // Esmaltes normalmente saem em 3.6L e 0.9L
+        cans36 = Math.floor(litersNeeded / 3.6);
+        const rem = litersNeeded - cans36 * 3.6;
+        if (rem > 2.0) {
+          cans36 += 1;
+        } else if (rem > 0.1) {
+          cans09 = Math.ceil(rem / 0.9);
+        }
+        if (cans36 === 0 && cans09 === 0) cans09 = 1;
+      } else {
+        cans18 = Math.floor(litersNeeded / 18);
+        const remAfter18 = litersNeeded - cans18 * 18;
+        if (remAfter18 > 11.5) {
+          cans18 += 1;
+        } else if (remAfter18 > 0.1) {
+          cans36 = Math.ceil(remAfter18 / 3.6);
+        }
+        if (cans18 === 0 && cans36 === 0) cans36 = 1;
+      }
+
+      const parts = [];
+      if (cans18 > 0) parts.push(`${cans18} ${cans18 === 1 ? 'Lata 18L' : 'Latas 18L'}`);
+      if (cans36 > 0) parts.push(`${cans36} ${cans36 === 1 ? 'Galão 3,6L' : 'Galões 3,6L'}`);
+      if (cans09 > 0) parts.push(`${cans09} ${cans09 === 1 ? 'Quarto 900ml' : 'Quartos 900ml'}`);
+
+      const headline = parts.join(' + ');
+      calcState.summaryText = headline;
+
+      // Atualiza textos do resultado
+      document.getElementById('calc-coats-badge').textContent = `${coats} demãos`;
+      document.getElementById('calc-result-headline').textContent = headline;
+      document.getElementById('calc-result-sub').textContent =
+        `Consumo estimado: ~${litersNeeded.toFixed(1).replace('.', ',')} litros para ${calcState.area}m² (${SURFACE_LABELS[calcState.surface]}).`;
+
+      // Dica contextual do consultor
+      const tipEl = document.getElementById('calc-expert-tip');
+      if (calcState.condition === 'reboco') {
+        tipEl.textContent = 'Atenção: como é reboco ou massa nova, passar 1 demão de Selador Acrílico antes economiza até 30% de tinta e evita manchas na pintura!';
+      } else if (calcState.surface === 'externa') {
+        tipEl.textContent = 'Para fachadas em Sapiranga (sol forte + umidade do RS), recomendamos tinta acrílica emborrachada ou proteção sol & chuva para evitar fissuras e mofo.';
+      } else if (calcState.surface === 'madeira_metal') {
+        tipEl.textContent = 'Prefira esmalte base água para ambientes internos: seca muito mais rápido, não amarela com o tempo e praticamente não deixa cheiro na casa.';
+      } else if (calcState.condition === 'escura') {
+        tipEl.textContent = 'Para cobrir uma cor escura sem gastar tinta demais, uma tinta Premium de alto poder de cobertura fecha o tom em menos demãos.';
+      } else {
+        tipEl.textContent = 'Para parede interna em repintura, um rolo antigotas de lã baixa evita respingos no piso e deixa o acabamento super uniforme.';
+      }
+
+      // Renderiza ícones visuais das latas
+      const visual = document.getElementById('calc-cans-visual');
+      visual.innerHTML = '';
+      const createCanBadge = (sizeLabel, heightClass) => `
+        <div class="flex flex-col items-center">
+          <div class="w-11 ${heightClass} rounded-lg bg-white text-brand-navy border-t-4 border-brand-yellow shadow flex flex-col items-center justify-center font-display font-bold text-xs relative">
+            <span class="w-full h-1.5 brand-stripes-bar absolute top-1.5"></span>
+            <span class="mt-1.5">${sizeLabel}</span>
+          </div>
+        </div>
+      `;
+
+      for (let i = 0; i < Math.min(cans18, 4); i++) visual.innerHTML += createCanBadge('18L', 'h-14');
+      for (let i = 0; i < Math.min(cans36, 4); i++) visual.innerHTML += createCanBadge('3,6L', 'h-11');
+      for (let i = 0; i < Math.min(cans09, 3); i++) visual.innerHTML += createCanBadge('0,9L', 'h-9');
+    }
+
+    // =========================================================================
+    // 3. AÇÕES DE WHATSAPP PERSONALIZADAS POR CONTEXTO
+    // =========================================================================
+    function openWhatsAppSample(origin) {
+      const msg = `Olá, Shopping das Tintas! 🎨 Vim pelo site e quero resgatar minha *Amostra Grátis* de cor para testar na minha parede. Gostei bastante do tom *${activeColor.name}*! Como faço para retirar em Sapiranga?`;
+      launchWhatsApp(msg, origin);
+    }
+
+    function openWhatsAppGeneral(origin) {
+      const msg = `Olá, Shopping das Tintas! Estou planejando pintar minha casa em Sapiranga e gostaria da ajuda de um consultor para escolher a tinta ideal.`;
+      launchWhatsApp(msg, origin);
+    }
+
+    function openWhatsAppCalculator() {
+      const msg = `Olá, Shopping das Tintas! Fiz o cálculo no site e quero confirmar o orçamento + garantir minha *Amostra Grátis*:\n\n• Onde vou pintar: ${SURFACE_LABELS[calcState.surface]}\n• Tamanho aprox.: ${calcState.area}m²\n• Situação: ${CONDITION_LABELS[calcState.condition]}\n• Estimativa do site: ${calcState.summaryText}\n• Cor que testei: ${activeColor.name}\n\nPodem me ajudar com os valores?`;
+      launchWhatsApp(msg, 'calculadora_tinta');
+    }
+
+    function openWhatsAppFinish(finishName) {
+      const msg = `Olá, Shopping das Tintas! Vi o guia de acabamentos no site e quero saber as opções e valores de tinta com acabamento *${finishName}* (e também quero saber sobre a amostra grátis!).`;
+      launchWhatsApp(msg, `acabamento_${finishName.toLowerCase()}`);
+    }
+
+    function openWhatsAppPainter() {
+      const msg = `Olá, Shopping das Tintas! Vou comprar as tintas para minha casa e vi no site que vocês indicam *pintores parceiros de confiança* em Sapiranga. Podem me ajudar?`;
+      launchWhatsApp(msg, 'indicacao_pintor');
+    }
+
+    // =========================================================================
+    // 4. ACORDEÃO DO FAQ E BARRA DE PINCELADA NO SCROLL
+    // =========================================================================
+    function toggleFaq(button) {
+      const item = button.closest('.faq-item');
+      const content = item.querySelector('.faq-content');
+      const icon = item.querySelector('.faq-icon');
+      const isOpen = !content.classList.contains('hidden');
+
+      // Fecha os demais para manter limpo
+      document.querySelectorAll('#faq-accordion .faq-item').forEach(other => {
+        other.querySelector('.faq-content').classList.add('hidden');
+        other.querySelector('.faq-icon').textContent = '+';
+      });
+
+      if (!isOpen) {
+        content.classList.remove('hidden');
+        icon.textContent = '−';
+      }
+    }
+
+    // Barra de progresso colorida no topo conforme o scroll
+    window.addEventListener('scroll', () => {
+      const bar = document.getElementById('scroll-paint-bar');
+      if (!bar) return;
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      bar.style.width = `${progress}%`;
+    }, { passive: true });
+
+    // Inicialização segura ao carregar
+    document.addEventListener('DOMContentLoaded', () => {
+      renderSwatches();
+      updateColorUI();
+      computePaintEstimate();
+    });
+  </script>
+</body>
+</html>
