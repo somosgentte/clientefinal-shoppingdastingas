@@ -98,6 +98,8 @@
   </script>
 
   <style>
+    html { overflow-x: clip; -webkit-text-size-adjust: 100%; }
+    body { overflow-x: clip; }
     /* Animação do letreiro contínuo (Marquee) da faixa de amostra grátis */
     @keyframes marquee {
       0% { transform: translateX(0%); }
@@ -184,7 +186,7 @@
   </style>
 </head>
 
-<body class="bg-brand-cream text-slate-900 font-sans antialiased overflow-x-hidden pb-28 md:pb-24">
+<body class="bg-white text-slate-900 font-sans antialiased overflow-x-hidden pb-28 md:pb-24">
 
   <!-- Barra de progresso de rolagem com as 6 cores do pincel da marca -->
   <div class="fixed top-0 left-0 w-full h-1.5 z-50 bg-slate-200/60">
@@ -292,10 +294,10 @@
     <div class="pointer-events-none absolute top-10 right-0 w-72 h-72 rounded-full bg-brand-blue/10 blur-3xl"></div>
     <div class="pointer-events-none absolute bottom-10 left-0 w-72 h-72 rounded-full bg-brand-yellow/15 blur-3xl"></div>
 
-    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
 
       <!-- Coluna Esquerda: Promessa + Prova Social Imediata -->
-      <div class="lg:col-span-6 space-y-6">
+      <div class="min-w-0 lg:col-span-6 space-y-6">
         <!-- Badges de Autoridade Local -->
         <div class="flex flex-wrap items-center gap-2.5">
           <div class="inline-flex items-center gap-1.5 bg-white border border-slate-200 shadow-sm px-3 py-1.5 rounded-full text-xs font-bold text-slate-800">
@@ -357,7 +359,7 @@
       </div>
 
       <!-- Coluna Direita: O SIMULADOR INTERATIVO DE PAREDE (DISRUPTIVO!) -->
-      <div id="simulador" class="lg:col-span-6">
+      <div id="simulador" class="min-w-0 lg:col-span-6">
         <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-2xl shadow-brand-navy/10 border border-slate-200/90 relative">
 
           <!-- Cabeçalho do Simulador -->
@@ -369,7 +371,7 @@
             </div>
             <span id="sim-light-toggle"
                   onclick="toggleRoomLight()"
-                  class="cursor-pointer select-none inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+                  class="cursor-pointer select-none inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
               <span id="light-icon">☀️</span>
               <span id="light-label">Luz do Dia</span>
             </span>
@@ -461,10 +463,10 @@
           <div class="mt-4">
             <div class="flex items-center justify-between mb-2 px-1">
               <span class="text-xs font-bold text-slate-700">Escolha uma paleta queridinha em Sapiranga:</span>
-              <span class="text-[11px] text-slate-400"><span class="sm:hidden">Deslize →</span><span class="hidden sm:inline">Clique para pintar a parede</span></span>
+              <span class="text-[11px] text-slate-400 whitespace-nowrap shrink-0 ml-2"><span class="sm:hidden">Deslize →</span><span class="hidden sm:inline">Clique para pintar a parede</span></span>
             </div>
 
-            <div id="color-swatches" class="flex gap-2 overflow-x-auto no-scrollbar snap-x pb-1 -mx-1 px-1 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-5 sm:overflow-visible" style="-webkit-overflow-scrolling: touch;">
+            <div id="color-swatches" class="flex gap-2 overflow-x-auto no-scrollbar snap-x pb-1 -mx-1 px-1 sm:mx-0 sm:px-0 sm:grid grid-cols-1 sm:grid-cols-5 sm:overflow-visible" style="-webkit-overflow-scrolling: touch;">
               <!-- Preenchido dinamicamente pelo JS -->
             </div>
           </div>
@@ -489,10 +491,10 @@
   <!-- ===================================================================== -->
   <section id="avaliacoes" class="py-16 sm:py-24 px-4 sm:px-6 bg-white border-y border-slate-200/80">
     <div class="max-w-7xl mx-auto">
-      <div class="grid lg:grid-cols-12 gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
         <!-- Card Grande de Nota Google 4,9 -->
-        <div class="lg:col-span-5 bg-brand-cream rounded-3xl p-7 sm:p-8 border border-slate-200 flex flex-col justify-between">
+        <div class="min-w-0 lg:col-span-5 bg-slate-50 rounded-3xl p-7 sm:p-8 border border-slate-200 flex flex-col justify-between">
           <div>
             <div class="inline-flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-full shadow-sm border border-slate-200 mb-5">
               <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
@@ -527,7 +529,7 @@
         </div>
 
         <!-- Coluna Direita: Depoimentos + Card Disruptivo de Indicação de Pintor -->
-        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+        <div class="min-w-0 lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
           <!-- Avaliação 1 -->
           <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
             <div class="flex items-center justify-between mb-3">
@@ -598,7 +600,7 @@
         </h2>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="bg-white rounded-3xl p-6 border border-slate-200 relative">
           <span class="font-display text-5xl font-bold text-brand-navy/10 absolute top-4 right-6">01</span>
           <div class="w-12 h-12 rounded-2xl bg-brand-blue/10 text-brand-blue flex items-center justify-center text-2xl mb-4">📸</div>
@@ -658,7 +660,7 @@
 
       <div class="space-y-3" id="faq-accordion">
         <!-- FAQ 1 -->
-        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-brand-cream/50">
+        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-slate-50">
           <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm sm:text-base">
             <span>Como funciona para ganhar a amostra grátis de tinta?</span>
             <span class="faq-icon text-brand-navy text-xl font-bold transition-transform">+</span>
@@ -669,7 +671,7 @@
         </div>
 
         <!-- FAQ 2 -->
-        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-brand-cream/50">
+        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-slate-50">
           <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm sm:text-base">
             <span>Qual tinta lavável é melhor para quem tem crianças ou pets?</span>
             <span class="faq-icon text-brand-navy text-xl font-bold transition-transform">+</span>
@@ -680,7 +682,7 @@
         </div>
 
         <!-- FAQ 3 -->
-        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-brand-cream/50">
+        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-slate-50">
           <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm sm:text-base">
             <span>Vocês preparam cores personalizadas na hora em Sapiranga?</span>
             <span class="faq-icon text-brand-navy text-xl font-bold transition-transform">+</span>
@@ -691,7 +693,7 @@
         </div>
 
         <!-- FAQ 4 -->
-        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-brand-cream/50">
+        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-slate-50">
           <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm sm:text-base">
             <span>Posso comprar tudo pelo WhatsApp sem precisar ir até a loja?</span>
             <span class="faq-icon text-brand-navy text-xl font-bold transition-transform">+</span>
@@ -702,7 +704,7 @@
         </div>
 
         <!-- FAQ 5 -->
-        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-brand-cream/50">
+        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-slate-50">
           <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm sm:text-base">
             <span>Como sei se preciso passar selador ou massa corrida antes de pintar?</span>
             <span class="faq-icon text-brand-navy text-xl font-bold transition-transform">+</span>
@@ -719,7 +721,7 @@
   <!-- 9. RODAPÉ LOCAL LEVE (SEM IFRAME PESADO PARA PROTEGER LCP/INP)        -->
   <!-- ===================================================================== -->
   <footer class="bg-brand-navyDark text-blue-100 pt-14 pb-12 px-4 sm:px-6 relative">
-    <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8 pb-10 border-b border-white/10">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-white/10">
       <div>
         <div class="flex items-center gap-3 mb-3">
           <div class="w-10 h-10 rounded-xl bg-brand-navy border border-white/15 flex items-center justify-center">
